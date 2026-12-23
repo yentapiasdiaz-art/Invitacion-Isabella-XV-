@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invitación Especial • Mis 15 Años</title>
+    
+    <!-- Google Fonts & FontAwesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Great+Vibes&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS (para diseño responsivo moderno) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Configuración Estilos Personalizados -->
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #f7fafc;
+            color: #2d3748;
+            overflow-x: hidden;
+        }
+        .font-decor {
+            font-family: 'Cinzel Decorative', serif;
+        }
+        .font-cursive {
+            font-family: 'Great Vibes', cursive;
+        }
+        /* Fondo con paleta pastel y acuarela */
+        .bg-magic {
+            background: radial-gradient(circle at top, #E8F1FA 0%, #CDE1F2 40%, #ffffff 100%);
+        }
+        /* Efecto de partículas flotantes */
+        .sparkle {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0.7;
+            animation: floatSparkle 8s infinite ease-in-out;
+        }
+        @keyframes floatSparkle {
+            0%, 100% { transform: translateY(0) scale(1); opacity: 0.3; }
+            50% { transform: translateY(-40px) scale(1.4); opacity: 0.8; }
+        }
+        /* Transiciones y sombras suaves */
+        .card-magic {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(168, 197, 224, 0.4);
+            box-shadow: 0 10px 30px -10px rgba(107, 140, 174, 0.2);
+            transition: all 0.3s ease;
+        }
+        .card-magic:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px -5px rgba(107, 140, 174, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-magic min-h-screen relative">
+
+    <!-- Música de fondo (Botón flotante interactivo) -->
+    <div class="fixed bottom-6 right-6 z-50">
+        <button id="musicBtn" onclick="toggleMusic()" class="bg-blue-900 text-white p-4 rounded-full shadow-lg hover:bg-blue-800 transition transform hover:scale-110 flex items-center justify-center w-14 h-14">
+            <i id="musicIcon" class="fa-solid fa-music text-xl"></i>
+        </button>
+        <!-- Reemplaza con el enlace a tu melodía en audio (.mp3) -->
+        <audio id="bgAudio" loop preload="auto">
+            <source src="https://assets.mixkit.co/music/preview/mixkit-fairytale-orchestra-theme-2531.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <!-- Partículas mágicas decorativas -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+        <div class="sparkle w-2 h-2 top-20 left-[10%]"></div>
+        <div class="sparkle w-3 h-3 top-40 left-[85%]" style="animation-delay: 2s;"></div>
+        <div class="sparkle w-2 h-2 top-[35%] left-[15%]" style="animation-delay: 1s;"></div>
+        <div class="sparkle w-4 h-4 top-[50%] left-[75%]" style="animation-delay: 3s;"></div>
+        <div class="sparkle w-2 h-2 top-[75%] left-[20%]" style="animation-delay: 1.5s;"></div>
+        <div class="sparkle w-3 h-3 top-[90%] left-[80%]" style="animation-delay: 2.5s;"></div>
+    </div>
+
+    <!-- Portada Principal / Hero -->
+    <header class="min-h-screen flex flex-col justify-center items-center text-center px-4 py-12 relative">
+        <div class="max-w-2xl mx-auto space-y-6">
+            <p class="font-decor text-sm md:text-base tracking-[0.3em] text-blue-800 uppercase">Estás cordialmente invitado a</p>
+            
+            <h2 class="font-cursive text-6xl md:text-8xl text-blue-900 mt-2">Mis Quince Años</h2>
+            
+            <!-- Ilustración central (imagen generada) -->
+            <div class="relative w-64 h-64 md:w-80 md:h-80 mx-auto my-6 rounded-full overflow-hidden border-4 border-white shadow-xl bg-white flex items-center justify-center">
+                <!-- Coloca aquí el archivo de la ilustración (4xjpgx078939.jpg) -->
+                <img src="4xjpgx078939.jpg" alt="Ilustración Celebración" class="object-cover w-full h-full transform hover:scale-105 transition duration-500">
+            </div>
+            
+            <h1 class="font-decor text-3xl md:text-5xl text-blue-900 font-bold tracking-widest mt-4">VALENTINA</h1>
+            <p class="text-xs tracking-[0.4em] uppercase text-slate-500">Una noche mágica • Un sueño hecho realidad</p>
+            
+            <div class="border-t border-b border-blue-200 py-3 max-w-xs mx-auto">
+                <p class="font-decor text-lg text-blue-800 tracking-widest">SÁBADO, 17 DE OCTUBRE</p>
+            </div>
+
+            <!-- Flecha interactiva hacia abajo -->
+            <a href="#detalles" class="inline-block mt-8 text-blue-800 hover:text-blue-900 animate-bounce text-2xl">
+                <i class="fa-solid fa-chevron-down"></i>
+            </a>
+        </div>
+    </header>
+
+    <!-- Cuenta Regresiva Interactiva -->
+    <section class="py-12 bg-white/60 backdrop-blur-md border-y border-blue-100 text-center">
+        <div class="max-w-4xl mx-auto px-4">
+            <h3 class="font-decor text-lg tracking-widest text-blue-900 uppercase mb-6">Falta muy poco para el gran día</h3>
+            <div class="grid grid-cols-4 gap-2 md:gap-4 max-w-xl mx-auto">
+                <div class="card-magic p-3 md:p-5 rounded-xl">
+                    <span id="days" class="text-2xl md:text-4xl font-bold text-blue-900 font-decor">00</span>
+                    <p class="text-xs text-slate-500 uppercase mt-1">Días</p>
+                </div>
+                <div class="card-magic p-3 md:p-5 rounded-xl">
+                    <span id="hours" class="text-2xl md:text-4xl font-bold text-blue-900 font-decor">00</span>
+                    <p class="text-xs text-slate-500 uppercase mt-1">Horas</p>
+                </div>
+                <div class="card-magic p-3 md:p-5 rounded-xl">
+                    <span id="minutes" class="text-2xl md:text-4xl font-bold text-blue-900 font-decor">00</span>
+                    <p class="text-xs text-slate-500 uppercase mt-1">Minutos</p>
+                </div>
+                <div class="card-magic p-3 md:p-5 rounded-xl">
+                    <span id="seconds" class="text-2xl md:text-4xl font-bold text-blue-900 font-decor">00</span>
+                    <p class="text-xs text-slate-500 uppercase mt-1">Segundos</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detalles del Evento (Ubicación e Itinerario) -->
+    <section id="detalles" class="py-20 px-4 max-w-5xl mx-auto">
+        <div class="text-center mb-12">
+            <h3 class="font-cursive text-5xl text-blue-900">Dónde & Cuándo</h3>
+            <div class="w-16 h-0.5 bg-blue-300 mx-auto mt-2"></div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8">
+            <!-- Tarjeta Ceremonia -->
+            <div class="card-magic p-8 rounded-2xl text-center flex flex-col justify-between">
+                <div>
+                    <div class="text-blue-800 text-3xl mb-4"><i class="fa-solid fa-church"></i></div>
+                    <h4 class="font-decor text-xl text-blue-900 font-bold mb-2">CEREMONIA RELIGIOSA</h4>
+                    <p class="text-sm text-slate-600 mb-4">Sábado, 17 de Octubre • 18:00 hrs</p>
+                    <p class="font-medium text-blue-800 mb-2">Parroquia del Sagrado Corazón</p>
+                    <p class="text-sm text-slate-500">Av. de la Realeza #450, Centro Histórico</p>
+                </div>
+                <div class="mt-6 space-y-2">
+                    <a href="https://maps.google.com" target="_blank" class="inline-flex items-center justify-center gap-2 w-full bg-blue-900 text-white py-3 rounded-lg hover:bg-blue-800 transition font-semibold text-sm">
+                        <i class="fa-solid fa-map-location-dot"></i> Ver en Google Maps
+                    </a>
+                </div>
+            </div>
+
+            <!-- Tarjeta Recepción -->
+            <div class="card-magic p-8 rounded-2xl text-center flex flex-col justify-between">
+                <div>
+                    <div class="text-blue-800 text-3xl mb-4"><i class="fa-solid fa-champagne-glasses"></i></div>
+                    <h4 class="font-decor text-xl text-blue-900 font-bold mb-2">RECEPCIÓN & GALA</h4>
+                    <p class="text-sm text-slate-600 mb-4">Sábado, 17 de Octubre • 20:00 hrs</p>
+                    <p class="font-medium text-blue-800 mb-2">Salón de Eventos El Gran Castillo</p>
+                    <p class="text-sm text-slate-500">Calle Real de los Cuentos #1200, Club de Campo</p>
+                </div>
+                <div class="mt-6 space-y-2">
+                    <a href="https://maps.google.com" target="_blank" class="inline-flex items-center justify-center gap-2 w-full bg-blue-900 text-white py-3 rounded-lg hover:bg-blue-800 transition font-semibold text-sm">
+                        <i class="fa-solid fa-map-location-dot"></i> Ver en Google Maps
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Código de Vestimenta Interactivo -->
+    <section class="py-16 bg-blue-50/80 backdrop-blur-md px-4">
+        <div class="max-w-2xl mx-auto text-center">
+            <div class="text-blue-800 text-3xl mb-4"><i class="fa-solid fa-shirt"></i></div>
+            <h3 class="font-decor text-xl text-blue-900 font-bold mb-2">CÓDIGO DE VESTIMENTA</h3>
+            <p class="text-sm text-slate-600 uppercase tracking-widest font-semibold mb-4">GALA / FORMAL</p>
+            <p class="text-sm text-slate-500 mb-6 max-w-md mx-auto">Te invitamos a acompañarnos vistiendo con elegancia. Te sugerimos inspirarte en nuestra paleta del evento:</p>
+            
+            <!-- Paleta de colores interactiva -->
+            <div class="flex justify-center gap-3 mb-6">
+                <div class="group relative flex flex-col items-center">
+                    <div class="w-12 h-12 rounded-full bg-[#E8F1FA] border-2 border-white shadow-md transform hover:scale-110 transition duration-300 cursor-help"></div>
+                    <span class="absolute -bottom-6 text-[10px] opacity-0 group-hover:opacity-100 transition text-blue-900 font-bold uppercase">Hielo</span>
+                </div>
+                <div class="group relative flex flex-col items-center">
+                    <div class="w-12 h-12 rounded-full bg-[#CDE1F2] border-2 border-white shadow-md transform hover:scale-110 transition duration-300 cursor-help"></div>
+                    <span class="absolute -bottom-6 text-[10px] opacity-0 group-hover:opacity-100 transition text-blue-900 font-bold uppercase">Pastel</span>
+                </div>
+                <div class="group relative flex flex-col items-center">
+                    <div class="w-12 h-12 rounded-full bg-[#A8C5E0] border-2 border-white shadow-md transform hover:scale-110 transition duration-300 cursor-help"></div>
+                    <span class="absolute -bottom-6 text-[10px] opacity-0 group-hover:opacity-100 transition text-blue-900 font-bold uppercase">Celeste</span>
+                </div>
+                <div class="group relative flex flex-col items-center">
+                    <div class="w-12 h-12 rounded-full bg-[#ffffff] border-2 border-slate-200 shadow-md transform hover:scale-110 transition duration-300 cursor-help"></div>
+                    <span class="absolute -bottom-6 text-[10px] opacity-0 group-hover:opacity-100 transition text-blue-900 font-bold uppercase">Blanco</span>
+                </div>
+                <div class="group relative flex flex-col items-center">
+                    <div class="w-12 h-12 rounded-full bg-[#1B3A6B] border-2 border-white shadow-md transform hover:scale-110 transition duration-300 cursor-help"></div>
+                    <span class="absolute -bottom-6 text-[10px] opacity-0 group-hover:opacity-100 transition text-blue-900 font-bold uppercase">Azul Marino</span>
+                </div>
+            </div>
+            <p class="text-xs text-rose-500 italic mt-6">* Se reserva el color blanco absoluto y azul princesa para la quinceañera.</p>
+        </div>
+    </section>
+
+    <!-- Mesa de Regalos Interactiva -->
+    <section class="py-16 px-4 max-w-3xl mx-auto">
+        <div class="card-magic p-8 rounded-2xl text-center">
+            <div class="text-blue-800 text-3xl mb-4"><i class="fa-solid fa-gift"></i></div>
+            <h3 class="font-decor text-xl text-blue-900 font-bold mb-2">MESA DE REGALOS</h3>
+            <p class="text-sm text-slate-500 mb-6 max-w-md mx-auto">Tu presencia es mi mayor regalo, pero si deseas tener un detalle conmigo, puedes hacerlo mediante:</p>
+            
+            <div class="grid sm:grid-cols-2 gap-4 max-w-lg mx-auto text-left">
+                <!-- Regalo Lluvia de Sobres -->
+                <div class="p-4 border border-blue-100 rounded-xl bg-white/50 flex items-start gap-3">
+                    <div class="text-blue-800 text-xl mt-1"><i class="fa-solid fa-envelope-open-text"></i></div>
+                    <div>
+                        <h5 class="font-semibold text-blue-900 text-sm">Lluvia de Sobres</h5>
+                        <p class="text-xs text-slate-500 mt-1">Dispondremos de un cofre para sobres en el salón de eventos.</p>
+                    </div>
+                </div>
+
+                <!-- Regalo Transferencia con botón copiar -->
+                <div class="p-4 border border-blue-100 rounded-xl bg-white/50 flex items-start gap-3">
+                    <div class="text-blue-800 text-xl mt-1"><i class="fa-solid fa-bank"></i></div>
+                    <div class="w-full">
+                        <h5 class="font-semibold text-blue-900 text-sm">Transferencia Bancaria</h5>
+                        <p class="text-xs text-slate-500 mt-1">Banco: BanColombia</p>
+                        <p class="text-xs text-slate-700 font-mono mt-1 font-bold flex items-center justify-between">
+                            <span>Nro: 123-456789-01</span>
+                            <button onclick="copyToClipboard('123-456789-01')" class="text-blue-600 hover:text-blue-800 p-1" title="Copiar número">
+                                <i class="fa-regular fa-copy"></i>
+                            </button>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formulario RSVP Confirmar Asistencia por WhatsApp -->
+    <section class="py-20 bg-blue-900 text-white px-4">
+        <div class="max-w-xl mx-auto text-center">
+            <h3 class="font-cursive text-5xl mb-2">Confirmar Asistencia</h3>
+            <h4 class="font-decor text-lg tracking-widest text-blue-200 uppercase mb-8">Por favor confirma antes del 1 de Octubre</h4>
+            
+            <form onsubmit="sendRSVP(event)" class="space-y-4 text-left text-slate-800">
+                <div>
+                    <label class="block text-xs font-bold text-blue-100 uppercase tracking-wider mb-1">Nombre Completo</label>
+                    <input type="text" id="rsvpName" required class="w-full px-4 py-3 rounded-lg focus:ring-2 focus:ring-blue-300 outline-none" placeholder="Ej. Familia Pérez / Tu Nombre">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-blue-100 uppercase tracking-wider mb-1">¿Asistirás?</label>
+                        <select id="rsvpAttending" class="w-full px-4 py-3 rounded-lg focus:ring-2 focus:ring-blue-300 outline-none">
+                            <option value="Sí, con gusto asistiré">Sí, asistiré con gusto</option>
+                            <option value="Lamentablemente no podré asistir">No podré asistir</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-blue-100 uppercase tracking-wider mb-1">Acompañantes</label>
+                        <select id="rsvpGuests" class="w-full px-4 py-3 rounded-lg focus:ring-2 focus:ring-blue-300 outline-none">
+                            <option value="1 persona">1 (Solo yo)</option>
+                            <option value="2 personas">2 personas</option>
+                            <option value="3 personas">3 personas</option>
+                            <option value="4 personas">4 personas</option>
+                            <option value="5 personas">Familia (5+)</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-blue-100 uppercase tracking-wider mb-1">Mensaje o restricción alimentaria (opcional)</label>
+                    <textarea id="rsvpMessage" rows="2" class="w-full px-4 py-2 rounded-lg focus:ring-2 focus:ring-blue-300 outline-none" placeholder="Ej. Vegetariano, alergias, o felicitaciones..."></textarea>
+                </div>
+                
+                <button type="submit" class="w-full bg-[#A8C5E0] hover:bg-[#8CAECF] text-blue-950 font-bold py-4 rounded-lg transition duration-300 flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-xl"></i> Confirmar por WhatsApp
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Pie de página -->
+    <footer class="py-12 bg-blue-950 text-blue-200 text-center text-sm">
+        <p class="font-cursive text-3xl mb-2 text-white">Valentina • Mis 15 Años</p>
+        <p>© 2026 • ¡Te esperamos con mucha ilusión!</p>
+    </footer>
+
+    <!-- Scripts Interactivos -->
+    <script>
+        // 1. Cuenta Regresiva
+        // Ajusta esta fecha al día de tu evento (Año, Mes-1, Día, Hora, Minuto)
+        const eventDate = new Date("2027-10-17T18:00:00").getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = eventDate - now;
+
+            if (distance < 0) {
+                document.getElementById("days").innerText = "00";
+                document.getElementById("hours").innerText = "00";
+                document.getElementById("minutes").innerText = "00";
+                document.getElementById("seconds").innerText = "00";
+                return;
+            }
+
+            const d = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const h = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = d < 10 ? "0" + d : d;
+            document.getElementById("hours").innerText = h < 10 ? "0" + h : h;
+            document.getElementById("minutes").innerText = m < 10 ? "0" + m : m;
+            document.getElementById("seconds").innerText = s < 10 ? "0" + s : s;
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // 2. Control de Música de Fondo
+        const audio = document.getElementById("bgAudio");
+        const musicIcon = document.getElementById("musicIcon");
+
+        function toggleMusic() {
+            if (audio.paused) {
+                audio.play();
+                musicIcon.className = "fa-solid fa-volume-high text-xl";
+            } else {
+                audio.pause();
+                musicIcon.className = "fa-solid fa-volume-xmark text-xl";
+            }
+        }
+
+        // 3. Copiar Cuenta Bancaria
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                alert("¡Número de cuenta copiado al portapapeles!");
+            });
+        }
+
+        // 4. Enviar Confirmación vía WhatsApp
+        function sendRSVP(e) {
+            e.preventDefault();
+            const name = document.getElementById("rsvpName").value;
+            const attending = document.getElementById("rsvpAttending").value;
+            const guests = document.getElementById("rsvpGuests").value;
+            const message = document.getElementById("rsvpMessage").value;
+
+            // Reemplaza con tu número de WhatsApp (código de país + número, sin espacios ni símbolos)
+            // Ej. 573001234567 para Colombia
+            const phone = "573001234567"; 
+
+            const text = `¡Hola Valentina! Confirmo mi asistencia para tus 15 Años:%0A%0A` +
+                         `*Nombre:* ${name}%0A` +
+                         `*Asistencia:* ${attending}%0A` +
+                         `*Acompañantes:* ${guests}%0A` +
+                         `*Nota/Mensaje:* ${message || "Sin comentarios"}%0A%0A` +
+                         `¡Nos vemos pronto en tu gran día! ✨`;
+
+            window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
+        }
+    </script>
+</body>
+</html>
